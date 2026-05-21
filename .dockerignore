@@ -12,6 +12,9 @@ vite.config.ts.timestamp-*
 __pycache__
 .idea
 venv
+.venv
+**/.venv
+services/*/node_modules
 _old
 uploads
 .ipynb_checkpoints

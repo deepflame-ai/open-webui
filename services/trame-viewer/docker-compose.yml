@@ -1,0 +1,19 @@
+services:
+  trame-viewer:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: deepflame-trame-viewer:dev
+    container_name: deepflame-trame-viewer
+    ports:
+      - "8081:8081"
+    environment:
+      CASE_PATH: /data/cases/demo
+      PORT: "8081"
+      TRAME_HOST: 0.0.0.0
+    volumes:
+      - type: bind
+        source: ${CASE_HOST_PATH:-D:/u_deepflame_agent/Resources/ajhc_exp_data/results/fields/HM10k03_200mm_turb_kEpsilonC1p44_airInternal_AR_unconfinedWallOutlet_final_selected_0p06}
+        target: /data/cases/demo
+        read_only: true
+    restart: unless-stopped

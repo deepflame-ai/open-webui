@@ -1,0 +1,23 @@
+services:
+  paraview-visualizer:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: deepflame-paraview-visualizer:dev
+    container_name: deepflame-paraview-visualizer
+    ports:
+      - "8093:8093"
+    environment:
+      PORT: "8093"
+      HOST: 0.0.0.0
+      DATA_DIR: /data/case
+      LOAD_FILE: HM10k03_kEpsilonC1p44_final_0p06.foam
+      TIMEOUT: "3600"
+      VIEWPORT_MAX_WIDTH: "1920"
+      VIEWPORT_MAX_HEIGHT: "1080"
+    volumes:
+      - type: bind
+        source: ${CASE_HOST_PATH:-D:/u_deepflame_agent/Resources/ajhc_exp_data/results/fields/HM10k03_200mm_turb_kEpsilonC1p44_airInternal_AR_unconfinedWallOutlet_final_selected_0p06}
+        target: /data/case
+        read_only: true
+    restart: unless-stopped

@@ -108,6 +108,8 @@
 
 	const isMenuItemVisible = (id) => {
 		switch (id) {
+			case 'cfd':
+				return true;
 			case 'notes':
 				return (
 					($config?.features?.enable_notes ?? false) &&
@@ -140,6 +142,7 @@
 
 	const getMenuItemMeta = (id) => {
 		const items = {
+			cfd: { label: 'DeepFlame CFD', href: '/cfd', iconType: 'cfd' },
 			notes: { label: 'Notes', href: '/notes', iconType: 'note' },
 			workspace: { label: 'Workspace', href: '/workspace', iconType: 'workspace' },
 			automations: { label: 'Automations', href: '/automations', iconType: 'automations' },
@@ -856,6 +859,29 @@
 					</Tooltip>
 				</div>
 
+				<div class="">
+					<Tooltip content={$i18n.t('DeepFlame CFD')} placement="right">
+						<a
+							class=" cursor-pointer flex rounded-xl hover:bg-gray-100 dark:hover:bg-gray-850 transition group"
+							href="/cfd"
+							on:click={async (e) => {
+								e.stopImmediatePropagation();
+								e.preventDefault();
+								goto('/cfd');
+								itemClickHandler();
+							}}
+							draggable="false"
+							aria-label={$i18n.t('DeepFlame CFD')}
+						>
+							<div class=" self-center flex items-center justify-center size-9">
+								<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-4.5">
+									<path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5M3.75 17.25h16.5M6.75 3.75v16.5M12 3.75v16.5M17.25 3.75v16.5" />
+								</svg>
+							</div>
+						</a>
+					</Tooltip>
+				</div>
+
 				{#each pinnedItems as itemId (itemId)}
 					{@const meta = getMenuItemMeta(itemId)}
 					{#if meta && isMenuItemVisible(itemId)}
@@ -874,7 +900,18 @@
 									aria-label={$i18n.t(meta.label)}
 								>
 									<div class=" self-center flex items-center justify-center size-9">
-										{#if itemId === 'notes'}
+										{#if itemId === 'cfd'}
+											<svg
+												xmlns="http://www.w3.org/2000/svg"
+												fill="none"
+												viewBox="0 0 24 24"
+												stroke-width="1.5"
+												stroke="currentColor"
+												class="size-4.5"
+											>
+												<path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5M3.75 17.25h16.5M6.75 3.75v16.5M12 3.75v16.5M17.25 3.75v16.5" />
+											</svg>
+										{:else if itemId === 'notes'}
 											<Note className="size-4.5" />
 										{:else if itemId === 'workspace'}
 											<svg
@@ -1104,6 +1141,26 @@
 						</button>
 					</div>
 
+					<div class="px-[0.4375rem] flex justify-center text-gray-800 dark:text-gray-200">
+						<a
+							id="sidebar-cfd-button"
+							class="grow flex items-center space-x-3 rounded-2xl px-2.5 py-2 hover:bg-gray-100 dark:hover:bg-gray-900 transition"
+							href="/cfd"
+							on:click={itemClickHandler}
+							draggable="false"
+							aria-label={$i18n.t('DeepFlame CFD')}
+						>
+							<div class="self-center">
+								<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="size-4.5">
+									<path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5M3.75 17.25h16.5M6.75 3.75v16.5M12 3.75v16.5M17.25 3.75v16.5" />
+								</svg>
+							</div>
+							<div class="flex self-center translate-y-[0.5px]">
+								<div class=" self-center text-sm font-primary">{$i18n.t('DeepFlame CFD')}</div>
+							</div>
+						</a>
+					</div>
+
 					<div id="pinned-menu-items-list">
 						{#each pinnedItems as itemId (itemId)}
 							{@const meta = getMenuItemMeta(itemId)}
@@ -1121,7 +1178,18 @@
 										aria-label={$i18n.t(meta.label)}
 									>
 										<div class="self-center">
-											{#if itemId === 'notes'}
+											{#if itemId === 'cfd'}
+												<svg
+													xmlns="http://www.w3.org/2000/svg"
+													fill="none"
+													viewBox="0 0 24 24"
+													stroke-width="2"
+													stroke="currentColor"
+													class="size-4.5"
+												>
+													<path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5M3.75 17.25h16.5M6.75 3.75v16.5M12 3.75v16.5M17.25 3.75v16.5" />
+												</svg>
+											{:else if itemId === 'notes'}
 												<Note className="size-4.5" strokeWidth="2" />
 											{:else if itemId === 'workspace'}
 												<svg
